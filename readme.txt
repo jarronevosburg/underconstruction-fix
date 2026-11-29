@@ -2,8 +2,8 @@
 Contributors: Jeremy Massel
 Tags: construction, under construction, private, preview, security, coming soon
 Requires at least: 2.7
-Tested up to: 6.4
-Stable tag: 1.22
+Tested up to: 7.1
+Stable tag: 1.23
 
 Creates a 'Coming Soon' page that will show for all users who are not logged in
 
@@ -43,6 +43,9 @@ I've had a few people ask me this. If you like it, please go to WordPress.org an
 Sorry, I get a lot of questions. But visit the homepage for this plugin and leave me a comment. They go right to my inbox, and well I might not be able to for a few days, I promise I'll get back to you.
 
 == Changelog ==
+= 1.23 =
+* Restored support for full custom HTML pages (html, head, body, style, link, meta, and script tags) that was broken by wp_kses_post() in 1.21. Custom HTML is still sanitized with wp_kses and an explicit allowed-tags list, saved only by users who can manage_options with a valid nonce, and filtered again on output. The settings textarea is escaped.
+
 = 1.22 =
 * Address XSS vulnerability on admin inputs.
 

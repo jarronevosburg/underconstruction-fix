@@ -3,7 +3,7 @@
  Plugin Name: Under Construction
  Plugin URI: https://wordpress.org/plugins/underconstruction/
  Description: Makes it so your site can only be accessed by users who log in. Useful for developing a site on a live server, without the world being able to see it
- Version: 1.22
+ Version: 1.23
  Author: Noah Kagan
  Author URI: https://appsumo.com/tools/wordpress/?utm_source=sumo&utm_medium=wp-widget&utm_campaign=underconstruction
  */
@@ -27,6 +27,108 @@
 
 if (!defined('UNDERCONSTRUCTION_PLUGIN_DIR')) {
   define('UNDERCONSTRUCTION_PLUGIN_DIR', dirname(__FILE__));
+}
+
+/**
+ * Allowed HTML for the custom coming-soon page.
+ *
+ * wp_kses_post() (used since 1.21) strips document-level tags such as
+ * html, head, body, style, link, meta, and script, which made the
+ * "entire HTML file" feature unusable. This list starts from the post
+ * tag set and adds those document tags and safe attributes.
+ *
+ * @return array
+ */
+function underconstruction_allowed_html() {
+	$allowed = wp_kses_allowed_html( 'post' );
+
+	$allowed['html'] = array(
+		'lang'  => true,
+		'dir'   => true,
+		'xmlns' => true,
+		'class' => true,
+		'id'    => true,
+		'style' => true,
+	);
+	$allowed['head'] = array(
+		'profile' => true,
+	);
+	$allowed['title'] = array();
+	$allowed['meta']  = array(
+		'name'       => true,
+		'content'    => true,
+		'charset'    => true,
+		'http-equiv' => true,
+		'property'   => true,
+		'itemprop'   => true,
+		'scheme'     => true,
+		'media'      => true,
+	);
+	$allowed['link'] = array(
+		'rel'            => true,
+		'href'           => true,
+		'type'           => true,
+		'media'          => true,
+		'sizes'          => true,
+		'title'          => true,
+		'crossorigin'    => true,
+		'as'             => true,
+		'integrity'      => true,
+		'hreflang'       => true,
+		'id'             => true,
+		'class'          => true,
+		'referrerpolicy' => true,
+	);
+	$allowed['style'] = array(
+		'type'  => true,
+		'media' => true,
+		'id'    => true,
+		'title' => true,
+	);
+	$allowed['script'] = array(
+		'src'         => true,
+		'type'        => true,
+		'async'       => true,
+		'defer'       => true,
+		'charset'     => true,
+		'integrity'   => true,
+		'crossorigin' => true,
+		'nomodule'    => true,
+		'id'          => true,
+	);
+	$allowed['noscript'] = array();
+	$allowed['base']     = array(
+		'href'   => true,
+		'target' => true,
+	);
+	$allowed['body'] = array(
+		'class'      => true,
+		'id'         => true,
+		'style'      => true,
+		'bgcolor'    => true,
+		'background' => true,
+		'text'       => true,
+		'link'       => true,
+		'vlink'      => true,
+		'alink'      => true,
+	);
+	$allowed['iframe'] = array(
+		'src'             => true,
+		'width'           => true,
+		'height'          => true,
+		'frameborder'     => true,
+		'allow'           => true,
+		'allowfullscreen' => true,
+		'title'           => true,
+		'loading'         => true,
+		'referrerpolicy'  => true,
+		'name'            => true,
+		'id'              => true,
+		'class'           => true,
+		'style'           => true,
+	);
+
+	return $allowed;
 }
 
 class underConstruction
@@ -132,7 +234,7 @@ class underConstruction
 
 					if ($this->displayStatusCodeIs(2)) //they want custom HTML!
 					{
-						echo html_entity_decode($this->getCustomHTML(), ENT_QUOTES);
+						echo wp_kses( $this->getCustomHTML(), underconstruction_allowed_html() );
 						die();
 					}
 					

@@ -1,7 +1,7 @@
 <?php
 
 if($_SERVER['REQUEST_METHOD'] == "POST"){
-	if(!wp_verify_nonce($_POST['save_options_field'], 'save_options') || ! current_user_can('publish_pages')){
+	if(!isset($_POST['save_options_field']) || !wp_verify_nonce($_POST['save_options_field'], 'save_options') || ! current_user_can('manage_options')){
 		die("Sorry, but this request is invalid");
 	}
 }
@@ -57,7 +57,7 @@ if (isset($_POST['display_options']))
 	{
 		if (isset($_POST['ucHTML']))
 		{
-			update_option('underConstructionHTML', wp_kses_post($_POST['ucHTML']));
+			update_option('underConstructionHTML', wp_kses( wp_unslash( $_POST['ucHTML'] ), underconstruction_allowed_html() ));
 			update_option('underConstructionDisplayOption', 2);
 		}
 	}
@@ -336,7 +336,7 @@ if (array_key_exists('underconstruction_global_notification', $_GET) && $_GET['u
 			<div id="customHTML"<?php if (!$this->displayStatusCodeIs(2)) { echo ' style="display: none;"'; } ?>>
 				<h3><?php _e('Under Construction Page HTML', 'underconstruction');?></h3>
 				<p><?php _e('Put in this area the HTML you want to show up on your front page', 'underconstruction');?></p>
-				<?php echo '<textarea name="ucHTML" rows="15" cols="75">'.$this->getCustomHTML().'</textarea>'; ?>
+				<textarea name="ucHTML" rows="15" cols="75"><?php echo esc_textarea( $this->getCustomHTML() ); ?></textarea>
 			</div>
 			
 			<p class="submit">
