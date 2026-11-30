@@ -1,0 +1,1 @@
+This is a copy of underConstruction (https://wordpress.org/plugins/underconstruction/) by Garrett Grimm, imported from WordPress.org SVN trunk 1.22, plus a fix restoring custom HTML pages that have been stripped since 1.21 (wp_kses_post replaced with a document-level wp_kses allowlist). GPL licensed, same as the original. Maintained by Jarron Vosburg.
